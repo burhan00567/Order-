@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    <title>রসুনভিজা - অর্ডার করুন</title>
+    <style>
+        /* ─── Reset & Base ─── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            width: 100%;
+            overflow-x: hidden;
+            font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+            background: #f6f6f6;
+            color: #1e2a3e;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .landing-wrapper {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 0 0 40px;
+            background: #f6f6f6;
+            min-height: 100vh;
+        }
+
+        /* ─── Header ─── */
+        .header {
+            background: #ff4c3b;
+            padding: 14px 18px 16px;
+            border-radius: 0 0 28px 28px;
+            box-shadow: 0 4px 16px rgba(255, 76, 59, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .logo small {
+            font-weight: 400;
+            font-size: 12px;
+            opacity: 0.85;
+            display: inline-block;
+            margin-left: 4px;
+        }
+
+        /* ─── Product Card ─── */
+        .product-card {
+            background: #ffffff;
+            margin: 18px 14px 14px;
+            border-radius: 28px;
+            padding: 18px 18px 16px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        /* ─── Gallery ─── */
+        .gallery-wrap {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #f0f0f0;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .gallery-track {
+            display: flex;
+            transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .gallery-slide {
+            flex: 0 0 100%;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            background: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .gallery-slide {
+            position: relative;
+        }
+
+        /* ─── Gallery arrows ─── */
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.45);
+            color: #fff;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, opacity 0.2s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gallery-arrow:hover {
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .gallery-arrow.prev {
+            left: 10px;
+        }
+        .gallery-arrow.next {
+            right: 10px;
+        }
+
+        .gallery-wrap:hover .gallery-arrow {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 600px) {
+            .gallery-arrow {
+                width: 32px;
+                height: 32px;
+                font-size: 18px;
+                opacity: 0.6;
+                pointer-events: auto;
+            }
+            .gallery-arrow.prev {
+                left: 6px;
+            }
+            .gallery-arrow.next {
+                right: 6px;
+            }
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #ff4c3b;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 10px rgba(255, 76, 59, 0.3);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* ─── Thumbnails ─── */
+        .thumb-gallery {
+            display: flex;
+            gap: 10px;
+            padding: 14px 4px 4px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #ddd transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .thumb-gallery::-webkit-scrollbar {
+            height: 4px;
+        }
+        .thumb-gallery::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 10px;
+        }
+        .thumb-gallery::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .thumb-item {
+            position: relative;
+            flex: 0 0 72px;
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: border-color 0.2s, transform 0.15s;
+            flex-shrink: 0;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumb-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            z-index: 2;
+            background: #e8e8e8;
+        }
+
+        .thumb-item.active {
+            border-color: #ff4c3b;
+            transform: scale(1.04);
+        }
+
+        .thumb-item:active {
+            transform: scale(0.94);
+        }
+
+        /* ─── Product Info ─── */
+        .product-card h2 {
+            font-size: 1.3rem;
+            margin: 16px 0 4px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .product-card .price-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 6px 0 4px;
+        }
+
+        .product-card .price-row .new-price {
+            color: #ff4c3b;
+            font-weight: 800;
+            font-size: 1.6rem;
+        }
+
+        .product-card .price-row .old-price {
+            color: #aaa;
+            font-size: 1rem;
+            text-decoration: line-through;
+        }
+
+        .product-card .price-row .discount-badge {
+            background: #fff3f0;
+            color: #ff4c3b;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 2px 14px;
+            border-radius: 30px;
+        }
+
+        .product-card .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0 2px;
+            font-size: 14px;
+        }
+
+        .product-card .rating-row .stars {
+            display: flex;
+            gap: 2px;
+            color: #ffb800;
+        }
+
+        .product-card .rating-row .stars .empty {
+            color: #ddd;
+        }
+
+        .product-card .rating-row .review-count {
+            color: #6c757d;
+            font-size: 12px;
+            background: #f2f2f2;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .product-card .desc {
+            color: #555;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin: 10px 0 4px;
+            padding-top: 8px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        /* ─── Order Form ─── */
+        .order-form-wrap {
+            background: #ffffff;
+            margin: 0 14px 14px;
+            border-radius: 28px;
+            padding: 18px 18px 22px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .order-form-wrap .form-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .order-form-wrap .form-title .badge {
+            background: #ff4c3b;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 12px;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+
+        .info-badge {
+            background: #fff3f0;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #ff4c3b;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 18px;
+            border: 1px solid #ffe0db;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: #1e2f4e;
+            margin-bottom: 5px;
+        }
+
+        .form-group label .req {
+            color: #e53e3e;
+            margin-left: 2px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
+            background: #fefefe;
+            box-sizing: border-box;
+            transition: all 0.2s;
+            font-family: inherit;
+            color: #1e2a3e;
+            appearance: auto;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ff4c3b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 76, 59, 0.12);
+        }
+
+        .form-group select:disabled {
+            background: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .qty-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 0 18px;
+        }
+
+        .qty-row label {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #1e2f4e;
+        }
+
+        .qty-row select {
+            padding: 10px 14px;
+            width: 80px;
+            border-radius: 30px;
+            border: 1.5px solid #e2e8f0;
+            font-size: 1rem;
+            background: #fefefe;
+            font-weight: 600;
+            color: #1e2a3e;
+            cursor: pointer;
+        }
+
+        .qty-row select:focus {
+            border-color: #ff4c3b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 76, 59, 0.12);
+        }
+
+        .order-total-highlight {
+            background: linear-gradient(135deg, #fff3f0, #ffe8e5);
+            border: 2px solid #ff4c3b;
+            border-radius: 20px;
+            padding: 16px 18px;
+            margin: 20px 0 16px;
+            box-shadow: 0 4px 16px rgba(255, 76, 59, 0.12);
+        }
+
+        .order-total-highlight .delivery-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+            color: #555;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ffb8b0;
+        }
+
+        .order-total-highlight .delivery-row span:last-child {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .order-total-highlight .grand-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-total-highlight .grand-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e2a3e;
+        }
+
+        .order-total-highlight .grand-amount {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: #ff4c3b;
+            letter-spacing: -0.5px;
+        }
+
+        .order-total-highlight .pending-note {
+            font-size: 0.78rem;
+            color: #999;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #ff4c3b, #e03a29);
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 16px;
+            border-radius: 40px;
+            box-shadow: 0 4px 16px rgba(255, 76, 59, 0.35);
+            transition: transform 0.12s, box-shadow 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 6px 24px rgba(255, 76, 59, 0.45);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            padding: 16px 14px 6px;
+            border-top: 1px solid #eee;
+            margin: 8px 14px 0;
+        }
+
+        .footer-note span {
+            display: inline-block;
+            margin: 0 6px;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #1e2a3e;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+            z-index: 999;
+            pointer-events: none;
+            max-width: 92%;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: #0f7b3a;
+        }
+
+        .toast.error {
+            background: #c0392b;
+        }
+
+        .toast.info {
+            background: #2c6b9e;
+        }
+
+        @media (max-width: 420px) {
+            .product-card h2 {
+                font-size: 1.1rem;
+            }
+            .product-card .price-row .new-price {
+                font-size: 1.3rem;
+            }
+            .order-total-highlight .grand-amount {
+                font-size: 1.4rem;
+            }
+            .header {
+                padding: 12px 14px 14px;
+            }
+            .logo {
+                font-size: 20px;
+            }
+            .product-card,
+            .order-form-wrap {
+                padding: 14px;
+            }
+            .thumb-item {
+                flex: 0 0 60px;
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .landing-wrapper {
+                padding: 0 10px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<div class="landing-wrapper">
+
+    <header class="header">
+        <div class="header-top">
+            <div></div>
+            <div class="logo">Gadget <small></small></div>
+            <div></div>
+        </div>
+    </header>
+
+    <div class="product-card" id="productCard">
+
+        <!-- Gallery -->
+        <div class="gallery-wrap" id="galleryWrap">
+            <div class="gallery-track" id="galleryTrack">
+                <!-- slides injected by JS -->
+            </div>
+            <span class="product-badge">🔥 জনপ্রিয়</span>
+            <button class="gallery-arrow prev" id="galleryPrev" aria-label="পূর্ববর্তী">‹</button>
+            <button class="gallery-arrow next" id="galleryNext" aria-label="পরবর্তী">›</button>
+        </div>
+
+        <!-- Thumbnails -->
+        <div class="thumb-gallery" id="thumbGallery">
+            <!-- thumbnails injected by JS -->
+        </div>
+
+        <h2 id="productName">রসুনভিজা - ৪৫০ গ্রাম</h2>
+
+        <div class="price-row">
+            <span class="new-price" id="productPrice">৳৭৫০</span>
+            <span class="old-price" id="productOldPrice">৳৯৫০</span>
+            <span class="discount-badge">-২১%</span>
+        </div>
+
+        <div class="rating-row">
+            <span class="stars">★★★★★</span>
+            <span class="review-count">(২৪টি রিভিউ)</span>
+        </div>
+
+        <p class="desc" id="productDesc">বিশুদ্ধ ঘরোয়া রেসিপিতে তৈরি রসুনভিজা। প্রতিটি প্যাকেটে ৪৫০ গ্রাম। স্বাদ ও গুণগত মানে সেরা।</p>
+    </div>
+
+    <!-- Order Form -->
+    <div class="order-form-wrap">
+        <div class="form-title">
+            📋 অর্ডার ফর্ম
+            <span class="badge">ক্যাশ অন</span>
+        </div>
+
+        <div class="info-badge">✅ ক্যাশ অন ডেলিভারি | সঠিক তথ্য দিন</div>
+
+        <form id="orderForm">
+
+            <div class="form-group">
+                <label>পূর্ণ নাম <span class="req">*</span></label>
+                <input type="text" id="fName" name="নাম" class="form-input" required placeholder="আপনার সম্পূর্ণ নাম লিখুন" autocomplete="name" />
+            </div>
+
+            <div class="form-group">
+                <label>মোবাইল নাম্বার <span class="req">*</span></label>
+                <input type="tel" id="fPhone" name="মোবাইল" class="form-input" required placeholder="01XXXXXXXXX" autocomplete="tel" />
+            </div>
+
+            <div class="form-group">
+                <label>জেলা <span class="req">*</span></label>
+                <select id="fDistrict" name="জেলা" class="form-select" required>
+                    <option value="">-- জেলা নির্বাচন করুন --</option>
+                    <option>রংপুর</option><option>দিনাজপুর</option><option>কুড়িগ্রাম</option>
+                    <option>গাইবান্ধা</option><option>লালমনিরহাট</option><option>নীলফামারী</option>
+                    <option>ঠাকুরগাঁও</option><option>পঞ্চগড়</option><option>ঢাকা</option>
+                    <option>চট্টগ্রাম</option><option>রাজশাহী</option><option>খুলনা</option>
+                    <option>বরিশাল</option><option>সিলেট</option><option>ময়মনসিংহ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>থানা / উপজেলা <span class="req">*</span></label>
+                <select id="fThana" name="থানা" class="form-select" required disabled>
+                    <option value="">-- থানা/উপজেলা নির্বাচন করুন --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>গ্রাম / বিস্তারিত ঠিকানা <span class="req">*</span></label>
+                <input type="text" id="fVillage" name="ঠিকানা" class="form-input" required placeholder="বাড়ির নাম / রাস্তা / গ্রাম" />
+            </div>
+
+            <div class="form-group">
+                <label>সংগ্রহের স্থান <span class="req">*</span></label>
+                <input type="text" id="fPickup" name="সংগ্রহের_স্থান" class="form-input" required placeholder="কুরিয়ার পয়েন্ট / অফিসের নাম" />
+            </div>
+
+            <div class="form-group">
+                <label>অর্ডার নোট (ঐচ্ছিক)</label>
+                <textarea id="fNote" name="অর্ডার_নোট" class="form-input" placeholder="বিশেষ কোনো অনুরোধ থাকলে লিখুন..."></textarea>
+            </div>
+
+            <div class="qty-row">
+                <label for="qtySelect">পরিমাণ:</label>
+                <select id="qtySelect" class="qty">
+                    <option value="1">১</option>
+                    <option value="2">২</option>
+                    <option value="3">৩</option>
+                    <option value="4">৪</option>
+                    <option value="5">৫</option>
+                </select>
+            </div>
+
+            <div class="order-total-highlight" id="orderTotalBox">
+                <div class="delivery-row">
+                    <span>পণ্যের মূল্য</span>
+                    <span id="highlightProductPrice">৳ --</span>
+                </div>
+                <div class="delivery-row">
+                    <span>🚚 ডেলিভারি চার্জ</span>
+                    <span id="highlightDelivery">-- নির্বাচন করুন --</span>
+                </div>
+                <div class="grand-total-row">
+                    <span class="grand-label">🧾 মোট মূল্য</span>
+                    <span class="grand-amount" id="highlightTotal">৳ --</span>
+                </div>
+                <div class="pending-note" id="highlightNote">জেলা ও থানা নির্বাচন করে মোট এমাউন্ট দেখুন</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">অর্ডার কনফার্ম করুন ✔️</button>
+
+        </form>
+    </div>
+
+    <div class="footer-note">
+        <span>🔒 নিরাপদ অর্ডার</span>
+        <span>•</span>
+        <span>📦 ক্যাশ অন ডেলিভারি</span>
+        <span>•</span>
+        <span>⏱ দ্রুত ডেলিভারি</span>
+    </div>
+
+</div>
+
+<script type="module">
+    // ─── Firebase (online_orders কালেকশনে সরাসরি অর্ডার সেভ হয়) ───
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBvoJkTeAErHbU9IC9PYKlMvbWt_0vmMwg",
+        authDomain: "hishab-f5039.firebaseapp.com",
+        projectId: "hishab-f5039",
+        storageBucket: "hishab-f5039.firebasestorage.app",
+        messagingSenderId: "653131584820",
+        appId: "1:653131584820:web:11e271e93c92a533e98161"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const ORDERS_COLLECTION = "online_orders"; // বিজনেস ম্যানেজারের ডেটার সাথে সম্পূর্ণ আলাদা
+
+    // ─── Product Images (আপনার নিজের ছবির লিংক দিন) ───
+    const productImages = [
+        'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_fm2LIwn0VcESBMArV7Y-n24Pi6hEKc3NGc3DwOw3MCBLsu3ODso3Zp5a-RyBKt9ys5KszcGbnYXTQd7EpArpPzpWgMo4uQo30BlcrO2AAv6PqW8nhT0_rNZ6xxcwom6qCxhO6c9eAbBu9TxvPHFVgHiy0X4RWqiYdiZCW47f61Xjupn8nut0cIfBxxg/s1254/1000034664.jpg',
+        'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKsGvtZftvs4QXrA_GUB2vnfeWwf6TS4v95gq21a4alf3eNA1w2yCH9XyW9C-mbpvKYxyDqS-X-WZTOFqq-4Fsh7mgLufvrDmvXp-0Kmtjhv9AgYH9VCltVDqQzxCvjsyO8_YRSHjTawRZhZNVQx27XfLxUX-KIf1mM0hfciSlRtOo1PJ1rQukkmB_QjU/s1600/1000034732.jpg',
+        'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBK_IPduj2I55lL2P3vQVJoAa80ylWn9FC9fsv-FH7peDrVBUJp9q_SVOCbEr_HYtD5FgrrxkSdhPptL01_RgLcO2K7aoNh_KU2DwTGc86n5ogm_xT3UG13yN6xIDSlofYT8KJrRZ9Cco/s1600/1000034729.jpg',
+        'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6l5E3fN6Uk5P2qnhXrWfLLSU1cnkGT3f52CfGm0k1T2hZDMLLk2cSy2Y5CnSgVQ2fNUN5zJY3a8QYJj1iFfGvAGj5K1j4t3jHv1NqPyJawmXaY3Xh5M9Jm5Z3Jc9Fd3Z1tK9T2yA/s1600/1000034733.jpg',
+        'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHnLk7STcBdF06j1hVmwC-WR73tvZ2BsT46P5zn3OY0L_zJ8JSYYSzY6sG6wNRxQyQxH7EfXHAGziLvLXqHOSnFdYQlyqNXe2fQvTr_tpw2VbnBwwDv06Lui0Ogt21cBzHkwMlYrQqC6c/s1600/1000034735.jpg'
+    ];
+
+    const product = {
+        name: 'রসুনভিজা - ৪৫০ গ্রাম',
+        price: 750,
+        oldPrice: 950,
+        desc: 'বিশুদ্ধ ঘরোয়া রেসিপিতে তৈরি রসুনভিজা। প্রতিটি প্যাকেটে ৪৫০ গ্রাম। স্বাদ ও গুণগত মানে সেরা।'
+    };
+
+    // ─── DOM refs ───
+    const track = document.getElementById('galleryTrack');
+    const thumbGallery = document.getElementById('thumbGallery');
+    const prevBtn = document.getElementById('galleryPrev');
+    const nextBtn = document.getElementById('galleryNext');
+    const galleryWrap = document.getElementById('galleryWrap');
+
+    let currentIndex = 0;
+    const totalSlides = productImages.length;
+    let isTransitioning = false;
+
+    // ─── Build Gallery Slides ───
+    function buildGallery() {
+        track.innerHTML = '';
+        productImages.forEach((src, i) => {
+            const slide = document.createElement('div');
+            slide.className = 'gallery-slide';
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = product.name + ' - ছবি ' + (i + 1);
+            img.loading = 'lazy';
+            img.onerror = function() {
+                this.style.display = 'none';
+            };
+            slide.appendChild(img);
+            track.appendChild(slide);
+        });
+        updateTrack();
+    }
+
+    // ─── Build Thumbnails ───
+    function buildThumbnails() {
+        thumbGallery.innerHTML = '';
+
+        productImages.forEach((src, i) => {
+            if (!src || src.trim() === '') return;
+
+            const img = new Image();
+
+            img.onload = function () {
+                const thumb = document.createElement('div');
+                thumb.className = 'thumb-item' + (i === 0 ? ' active' : '');
+
+                const thumbImg = document.createElement('img');
+                thumbImg.src = src;
+                thumbImg.alt = 'Thumbnail ' + (i + 1);
+
+                thumb.appendChild(thumbImg);
+
+                thumb.addEventListener('click', function () {
+                    goToSlide(i);
+                });
+
+                thumbGallery.appendChild(thumb);
+            };
+
+            img.onerror = function () {
+                // কিছুই করবে না
+            };
+
+            img.src = src;
+        });
+    }
+
+    // ─── Update track ───
+    function updateTrack() {
+        track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+        const thumbs = thumbGallery.querySelectorAll('.thumb-item');
+        thumbs.forEach((el, i) => {
+            el.classList.toggle('active', i === currentIndex);
+        });
+        if (thumbs[currentIndex]) {
+            thumbs[currentIndex].scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
+                inline: 'center'
+            });
+        }
+    }
+
+    function goToSlide(index) {
+        if (isTransitioning) return;
+        if (index < 0) index = totalSlides - 1;
+        if (index >= totalSlides) index = 0;
+        currentIndex = index;
+        isTransitioning = true;
+        updateTrack();
+        setTimeout(() => {
+            isTransitioning = false;
+        }, 360);
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    // ─── Touch / Drag ───
+    function initDrag() {
+        let startX = 0,
+            currentX = 0,
+            isDragging = false;
+
+        function onStart(e) {
+            const ev = e.touches ? e.touches[0] : e;
+            startX = ev.clientX;
+            currentX = startX;
+            isDragging = true;
+            track.style.transition = 'none';
+        }
+
+        function onMove(e) {
+            if (!isDragging) return;
+            const ev = e.touches ? e.touches[0] : e;
+            currentX = ev.clientX;
+            const diff = currentX - startX;
+            const percent = (diff / galleryWrap.offsetWidth) * 100;
+            const base = -currentIndex * 100;
+            track.style.transform = 'translateX(' + (base + percent) + '%)';
+            if (e.cancelable) e.preventDefault();
+        }
+
+        function onEnd(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            track.style.transition = 'transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            const diff = currentX - startX;
+            const threshold = 50;
+            if (diff < -threshold) goToSlide(currentIndex + 1);
+            else if (diff > threshold) goToSlide(currentIndex - 1);
+            else updateTrack();
+        }
+
+        galleryWrap.addEventListener('touchstart', onStart, { passive: true });
+        galleryWrap.addEventListener('touchmove', onMove, { passive: false });
+        galleryWrap.addEventListener('touchend', onEnd, { passive: true });
+
+        galleryWrap.addEventListener('mousedown', onStart);
+        document.addEventListener('mousemove', function(e) {
+            if (!isDragging) return;
+            onMove(e);
+        });
+        document.addEventListener('mouseup', function(e) {
+            if (!isDragging) return;
+            onEnd(e);
+        });
+
+        galleryWrap.addEventListener('dragstart', function(e) { e.preventDefault(); });
+    }
+
+    // ─── Thana Data ───
+    const thanaData = {
+        "রংপুর": ["রংপুর সদর", "মিঠাপুকুর", "বদরগঞ্জ", "গঙ্গাচড়া", "পীরগঞ্জ", "কাউনিয়া", "তারাগঞ্জ", "হারাগাছ"],
+        "দিনাজপুর": ["দিনাজপুর সদর", "বোচাগঞ্জ", "বিরল", "কাহারোল", "পার্বতীপুর", "ফুলবাড়ী", "নবাবগঞ্জ", "ঘোড়াঘাট",
+            "বিরামপুর", "হাকিমপুর", "চিরিরবন্দর", "খানসামা", "হিলি"
+        ],
+        "কুড়িগ্রাম": ["কুড়িগ্রাম সদর", "নাগেশ্বরী", "ভূরুঙ্গামারী", "রৌমারী", "চিলমারী", "রাজারহাট", "ফুলবাড়ী", "উলিপুর",
+            "রাজিবপুর"
+        ],
+        "গাইবান্ধা": ["গাইবান্ধা সদর", "সুন্দরগঞ্জ", "সাদুল্লাপুর", "পলাশবাড়ী", "গোবিন্দগঞ্জ", "ফুলছড়ি", "সাঘাটা"],
+        "লালমনিরহাট": ["লালমনিরহাট সদর", "কালীগঞ্জ", "হাতীবান্ধা", "পাটগ্রাম", "আদিতমারী"],
+        "নীলফামারী": ["নীলফামারী সদর", "সৈয়দপুর", "জলঢাকা", "কিশোরগঞ্জ", "ডোমার", "ডিমলা"],
+        "ঠাকুরগাঁও": ["ঠাকুরগাঁও সদর", "পীরগঞ্জ", "রানীশংকৈল", "বালিয়াডাঙ্গী", "হরিপুর"],
+        "পঞ্চগড়": ["পঞ্চগড় সদর", "তেতুলিয়া", "বোদা", "দেবীগঞ্জ", "আটোয়ারী"],
+        "ঢাকা": ["রমনা", "মতিঝিল", "গুলশান", "মিরপুর", "উত্তরা"],
+        "চট্টগ্রাম": ["কোতোয়ালী", "পাহাড়তলী", "বন্দর", "হাটহাজারী"],
+        "রাজশাহী": ["বোয়ালিয়া", "রাজপাড়া", "মতিহার"],
+        "খুলনা": ["খুলনা সদর", "দৌলতপুর", "রূপসা"],
+        "বরিশাল": ["বরিশাল সদর", "বাকেরগঞ্জ", "উজিরপুর"],
+        "সিলেট": ["সিলেট সদর", "দক্ষিণ সুরমা", "বিয়ানীবাজার"],
+        "ময়মনসিংহ": ["ময়মনসিংহ সদর", "ত্রিশাল", "ভালুকা"]
+    };
+
+    // ─── Form refs ───
+    const form = document.getElementById('orderForm');
+    const fName = document.getElementById('fName');
+    const fPhone = document.getElementById('fPhone');
+    const fDistrict = document.getElementById('fDistrict');
+    const fThana = document.getElementById('fThana');
+    const fVillage = document.getElementById('fVillage');
+    const fPickup = document.getElementById('fPickup');
+    const fNote = document.getElementById('fNote');
+    const qtySelect = document.getElementById('qtySelect');
+    const highlightProductPrice = document.getElementById('highlightProductPrice');
+    const highlightDelivery = document.getElementById('highlightDelivery');
+    const highlightTotal = document.getElementById('highlightTotal');
+    const highlightNote = document.getElementById('highlightNote');
+    const submitBtn = document.getElementById('submitBtn');
+    const toast = document.getElementById('toast');
+
+    let currentQty = 1;
+    let currentDeliveryCharge = 0;
+
+    function getDeliveryCharge(district, thana) {
+        if (district === "রংপুর" && thana === "রংপুর সদর") return 60;
+        return 110;
+    }
+
+    function updateOrderSummary() {
+        const productTotal = product.price * currentQty;
+        const district = fDistrict.value;
+        const thana = fThana.value;
+        const deliveryKnown = district && thana;
+
+        highlightProductPrice.textContent = currentQty > 1 ?
+            `৳${product.price.toLocaleString()} × ${currentQty} = ৳${productTotal.toLocaleString()}` :
+            `৳${productTotal.toLocaleString()}`;
+
+        if (deliveryKnown) {
+            const delivery = currentDeliveryCharge;
+            const grand = productTotal + delivery;
+            highlightDelivery.textContent = `৳${delivery}`;
+            highlightTotal.textContent = `৳${grand.toLocaleString()}`;
+            highlightNote.style.display = 'none';
+        } else {
+            highlightDelivery.textContent = '----';
+            highlightTotal.textContent = '৳ --';
+            highlightNote.style.display = 'block';
+        }
+    }
+
+    function recalcDelivery() {
+        const district = fDistrict.value;
+        const thana = fThana.value;
+        if (district && thana) {
+            currentDeliveryCharge = getDeliveryCharge(district, thana);
+        } else {
+            currentDeliveryCharge = 0;
+        }
+        updateOrderSummary();
+    }
+
+    fDistrict.addEventListener('change', function() {
+        const district = this.value;
+        fThana.innerHTML = '<option value="">-- থানা/উপজেলা নির্বাচন করুন --</option>';
+        fThana.disabled = true;
+        if (district && thanaData[district]) {
+            thanaData[district].forEach(function(t) {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                fThana.appendChild(opt);
+            });
+            fThana.disabled = false;
+        }
+        currentDeliveryCharge = 0;
+        updateOrderSummary();
+    });
+
+    fThana.addEventListener('change', recalcDelivery);
+
+    qtySelect.addEventListener('change', function() {
+        currentQty = parseInt(this.value, 10) || 1;
+        updateOrderSummary();
+    });
+
+    function showToast(message, type, duration) {
+        type = type || 'info';
+        duration = duration || 3200;
+        toast.textContent = message;
+        toast.className = 'toast ' + type;
+        void toast.offsetWidth;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(function() {
+            toast.classList.remove('show');
+        }, duration);
+    }
+
+    function validateForm() {
+        const name = fName.value.trim();
+        const phone = fPhone.value.trim().replace(/\D/g, '');
+        const district = fDistrict.value;
+        const thana = fThana.value;
+        const village = fVillage.value.trim();
+        const pickup = fPickup.value.trim();
+
+        if (!name) { showToast('দয়া করে আপনার পূর্ণ নাম লিখুন', 'error');
+            fName.focus(); return false; }
+        if (!phone || phone.length < 10) { showToast('সঠিক মোবাইল নাম্বার দিন', 'error');
+            fPhone.focus(); return false; }
+        if (!district) { showToast('জেলা নির্বাচন করুন', 'error');
+            fDistrict.focus(); return false; }
+        if (!thana) { showToast('থানা/উপজেলা নির্বাচন করুন', 'error');
+            fThana.focus(); return false; }
+        if (!village) { showToast('বিস্তারিত ঠিকানা দিন', 'error');
+            fVillage.focus(); return false; }
+        if (!pickup) { showToast('সংগ্রহের স্থান দিন', 'error');
+            fPickup.focus(); return false; }
+        return true;
+    }
+
+    // ─── Submit হলে সরাসরি Firestore-এ অর্ডার সেভ হয় ───
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        const productTotal = product.price * currentQty;
+        const district = fDistrict.value;
+        const thana = fThana.value;
+        const delivery = getDeliveryCharge(district, thana);
+        const grand = productTotal + delivery;
+
+        const orderData = {
+            name: fName.value.trim(),
+            phone: fPhone.value.trim(),
+            district: district,
+            thana: thana,
+            address: fVillage.value.trim(),
+            pickupPoint: fPickup.value.trim(),
+            note: fNote.value.trim(),
+            product: product.name,
+            qty: currentQty,
+            unitPrice: product.price,
+            deliveryCharge: delivery,
+            totalPrice: grand,
+            status: 'pending',
+            createdAt: new Date().toLocaleString('bn-BD'),
+            timestamp: Date.now()
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ প্রক্রিয়াধীন...';
+        showToast('📤 অর্ডার জমা হচ্ছে... দয়া করে অপেক্ষা করুন', 'info', 4000);
+
+        try {
+            await addDoc(collection(db, ORDERS_COLLECTION), orderData);
+            showToast('✅ আপনার অর্ডার সফলভাবে গৃহীত হয়েছে!', 'success', 5000);
+
+            form.reset();
+            fThana.innerHTML = '<option value="">-- থানা/উপজেলা নির্বাচন করুন --</option>';
+            fThana.disabled = true;
+            currentQty = 1;
+            qtySelect.value = '1';
+            currentDeliveryCharge = 0;
+            updateOrderSummary();
+        } catch (err) {
+            console.error(err);
+            showToast('❌ সমস্যা হয়েছে, আবার চেষ্টা করুন', 'error', 4000);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'অর্ডার কনফার্ম করুন ✔️';
+        }
+    });
+
+    fPhone.addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9+]/g, '');
+    });
+
+    // ─── Init ───
+    function init() {
+        buildGallery();
+        buildThumbnails();
+        initDrag();
+
+        document.getElementById('productName').textContent = product.name;
+        document.getElementById('productPrice').textContent = `৳${product.price.toLocaleString()}`;
+        document.getElementById('productOldPrice').textContent = `৳${product.oldPrice.toLocaleString()}`;
+        document.getElementById('productDesc').textContent = product.desc;
+
+        currentQty = 1;
+        qtySelect.value = '1';
+        fDistrict.value = '';
+        fThana.innerHTML = '<option value="">-- থানা/উপজেলা নির্বাচন করুন --</option>';
+        fThana.disabled = true;
+        currentDeliveryCharge = 0;
+        updateOrderSummary();
+
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        const inputs = [fName, fPhone, fDistrict, fThana, fVillage, fPickup, fNote];
+        inputs.forEach(function(inp, idx) {
+            inp.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && inp.tagName !== 'TEXTAREA') {
+                    e.preventDefault();
+                    const next = inputs[idx + 1];
+                    if (next) {
+                        if (next.tagName === 'SELECT' && next.disabled) {
+                            const next2 = inputs[idx + 2];
+                            if (next2) next2.focus();
+                        } else {
+                            next.focus();
+                        }
+                    }
+                }
+            });
+        });
+    }
+
+    init();
+</script>
+
+</body>
+</html>
